@@ -757,7 +757,7 @@ Taken together, the SPF = none, DKIM = none, and DMARC = permerror results show 
 <img width="602" height="179" alt="image" src="https://github.com/user-attachments/assets/86f77973-02ff-4d52-b7a8-8b28e098e2c2" />
 
 Figure 2: Screenshot of MXtool result
-* 
+ 
 <img width="602" height="309" alt="image" src="https://github.com/user-attachments/assets/11bdb239-e272-4386-b11d-29e1030c2da4" />
 
 Figure 3: Screenshot of email header analysis
@@ -798,19 +798,58 @@ The subject line reads “Microsoft account unusual sign-in activity,” but giv
 
 The Reply‑To address ([solutionteamrecognizd03@gmail.com](mailto:solutionteamrecognizd03@gmail.com)) is a clear red flag: it routes responses to a personal Gmail account unrelated to Microsoft— a common phishing tactic to capture replies in an attacker‑controlled inbox. Legitimate Microsoft messages use Reply‑To addresses on official Microsoft domains.
 
-The email also includes an embedded tracking pixel (a hidden image) used to record when and where the message is opened. Attackers use pixels to confirm active targets before escalating. The link thebandalisty.com, associated with this pixel, was submitted to VirusTotal and confirmed malicious.
+The email also includes an embedded tracking pixel (a hidden image) used to record when and where the message is opened as shown in Figure 5. Attackers use pixels to confirm active targets before escalating. The link thebandalisty.com, associated with this pixel, was submitted to VirusTotal and confirmed malicious.
 
-Impact of the tracking pixel:
+Impact of the tracking pixel as seen in Figure 6:
 
 * Confirms the email was opened (time and frequency)
 * Captures recipient IP address (infers location/ISP)
 * Helps profile the recipient’s device/mail client for follow‑on attacks
 <img width="602" height="79" alt="image" src="https://github.com/user-attachments/assets/886db20b-d47a-4a02-bd2c-6fb464347e1a" />
 
+Figure 5: Evidence of tracking pixel
 However, to be certain, the link [thebandalisty.com](http://thebandalisty.com/) was analyzed via VirusTotal and the result did confirm that the tracking pixel link was indeed malicious.
  
 <img width="602" height="230" alt="image" src="https://github.com/user-attachments/assets/bdcce5d0-ee32-4af5-b8b1-6886c69ef94e" />
 
+Figure 6: 
 The presence of a tracking pixel in an email affords the attacker to know when the particular email has been opened by the unsuspecting email, it also allows the attacker to log the time the email was opened as well as capture the IP address of the receiver to get the location and understand the device and email that the victim uses.
+
+## 7. Timeline check
+As seen in Figure 7 the email first arrived from the suspicious sender at 00:15:46.
+A later step appears to be logged at 00:15:44 (2 seconds earlier), which doesn’t make sense.
+The remaining steps are all around 00:15:45 and look normal.
+What it means
+That “time going backwards” is unusual. It can be a clock issue, but together with the other red flags it suggests the headers may have been tampered with to hide the real path.
+<img width="821" height="437" alt="image" src="https://github.com/user-attachments/assets/665ccbc2-fbb4-420f-8bd3-00651cd2e895" />
+
+Figure 7: Timeline of the email 
+## 8. Why we’re confident it’s fake
+Wrong source: The sending IP (89.144.44.41) is from a hosting provider in Germany, not Microsoft. It also contradicts the email’s claim about a Russia sign‑in.
+Fake Microsoft domain: The sender address (access-accsecurity.com) isn’t owned by Microsoft and looks newly created.
+Authentication failed: Standard email checks all failed (SPF, DKIM, DMARC), which real Microsoft messages pass.
+Suspicious reply address: Replies go to a Gmail ([solutionteamrecognizd03@gmail.com](mailto:solutionteamrecognizd03@gmail.com)), not a Microsoft address.
+Tracking pixel: The hidden link (thebandalisty.com) is malicious and used to see who opens the message.
+Not authenticated by Microsoft systems: The headers show it wasn’t validated by Microsoft.
+Pressure tactic: The subject (“unusual sign‑in activity”) is designed to rush the reader into acting.
+Bottom line: The mix of failed checks, mismatched domains, a bad reply address, and tracking confirms it’s a phishing email aiming to steal credentials.
+
+## 9. Recommendations 
+* Lock down email authenticity
+* Set up and enforce SPF, DKIM, and DMARC so fake emails are rejected or quarantined.
+* Improve filtering
+* Use advanced email security that spots spoofing, bad links, and unusual sender behavior.
+* Train people
+* Regularly teach staff how to spot phishing.
+* Run safe phishing tests to measure and improve awareness.
+* Equip the team
+* Give IT/security header‑analysis tools and threat intel to block known bad domains/IPs.
+* Keep it current
+* Audit SPF/DKIM/DMARC often.
+* Update email security policies.
+* Maintain and test clear playbooks for dealing with phishing.
+
+## 10. Conclusion
+Phishing and spoofing are ongoing risks. This email shows why strong authentication, better filtering, and regular staff training matter. Acting now—by enforcing SPF/DKIM/DMARC, upgrading email defenses, and keeping people informed—will significantly reduce the chance of a successful attack and protect the organization’s data and reputation.
 
 
