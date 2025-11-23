@@ -1,9 +1,9 @@
 # Email Spoofing Analysis and Resolution
 Reported by: Ismail Olanrewaju
-Date: September 19, 2025
+Date: September 19, 2025.
 
 
-## Executive Summary
+## Executive Summary 
 We investigated a suspicious email that claimed to be from Microsoft and confirmed it was a spoof. Header analysis showed the message did not come from Microsoft’s infrastructure, failed SPF, DKIM, and DMARC checks, used anonymous authentication, had a mismatched Reply‑To address, included a timestamp inconsistency, and showed a mismatch between the sender name and the subject line—all consistent with phishing.
 
 Spoofed messages can lead to data loss, fraud, and reputational harm. To reduce risk, we recommend enforcing robust email authentication (SPF, DKIM, DMARC), deploying or tightening Advanced Threat Protection (ATP), running regular staff training on spotting phishing, equipping the security team with header‑analysis tooling, and performing routine audits of email security settings. These steps will strengthen resilience against spoofing and limit potential impact.
